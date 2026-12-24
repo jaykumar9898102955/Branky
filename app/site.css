@@ -89,11 +89,8 @@
 
 /* ── Program cards ── */
 .b-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(5,auto) 1fr; column-gap:24px; margin-top:44px; view-timeline:--b-g block; }
-.b-card { --c:#fff; --s:#fff; --u:var(--orange); grid-row:span 6; min-width:0; background:var(--blue); border-radius:32px; padding:28px; display:grid; grid-template-rows:subgrid; align-items:start; gap:14px; text-decoration:none; transition:transform .3s var(--b-out); }
-.b-card .b-age { font-size:clamp(46px,5.4vw,72px); margin-top:8px; } .b-card .b-age,.b-card .b-age span,.b-card .b-h3,.b-card strong,.b-card .b-more { color:var(--c); }
-.b-card .b-p { color:var(--s); } .b-card .b-more { text-decoration-color:var(--u); }
-.b-card:nth-child(2) { --c:var(--black); --s:var(--body); background:#fff; box-shadow:inset 0 0 0 3px var(--blue); } .b-card:nth-child(2) .b-age { color:var(--blue); }
-.b-card:nth-child(3) { --c:var(--black); --s:var(--black); --u:#fff; background:var(--orange); }
+.b-card { grid-row:span 6; min-width:0; background:#fff; box-shadow:inset 0 0 0 3px var(--blue); border-radius:32px; padding:28px; display:grid; grid-template-rows:subgrid; align-items:start; gap:14px; text-decoration:none; transition:transform .3s var(--b-out); }
+.b-card .b-age { font-size:clamp(46px,5.4vw,72px); margin-top:8px; } .b-card .b-age span,.b-card .b-h3,.b-card strong,.b-card .b-more { color:var(--black); }
 .b-card .b-h3 { font-size:24px; } .b-card strong,.b-card .b-p { font-size:17px; }
 .b-more { font-weight:800; font-size:17px; text-decoration:underline; text-decoration-color:var(--orange); text-decoration-thickness:3px; text-underline-offset:6px; }
 .b-card:hover { transform:translateY(-10px); }

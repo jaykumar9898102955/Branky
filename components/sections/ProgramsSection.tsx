@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { programs } from '@/lib/programs-data'
 
-/** Three equal cards (blue, white, orange) in one line on a computer, three age tabs on a phone. */
+/** Three equal cards in one line on a computer, three age tabs on a phone. */
 export default function ProgramsSection() {
   const [on, setOn] = useState(0)
   return (
