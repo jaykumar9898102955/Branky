@@ -125,7 +125,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
             </nav>
           }
         >
-          <Link href="/programs" className="b-btn b-btn-line">All Programs</Link>
+          <Link href="/programs" className="btn btn-outline btn-lg">All Programs</Link>
         </PageHeader>
 
         {/* Curriculum */}

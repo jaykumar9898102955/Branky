@@ -16,11 +16,12 @@ export default function PageHeader({ tag, title, text, image, crumb, children }:
       <div className="b-wrap b-two" style={{ '--cols': 'minmax(0,1.2fr) minmax(0,1fr)' } as React.CSSProperties}>
         <div className="b-stack b-load">
           {crumb}
-          <div className="b-tag">{tag}</div>
+          <div className="tag tag-blue">{tag}</div>
           <h1 className="b-h1">{title}</h1>
+          <div className="b-bars" aria-hidden="true"><i /><i /></div>
           {text && <p className="b-p" style={{ maxWidth: 600 }}>{text}</p>}
           <div className="b-btns">
-            <Link href="/contact" className="b-btn">Book Free Demo →</Link>
+            <Link href="/contact" className="btn btn-orange btn-lg">Book Free Demo →</Link>
             {children}
           </div>
         </div>

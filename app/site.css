@@ -39,11 +39,15 @@
 .b-btn:active::after { background-size:0 0; opacity:1; transition:0s; }
 
 /* ── Page header ── */
-.b-head { background:var(--pale); padding:138px var(--b-gutter) 80px; overflow:clip; }
+.b-head { position:relative; background:#fff; padding:116px var(--b-gutter) 64px; overflow:clip; }
+.b-head::before { content:''; position:absolute; inset:0; background:url('/assets/brand-grid.png') center/cover; opacity:.045; pointer-events:none; }
+.b-head .b-h1 { font-size:clamp(34px,3.7vw,54px); line-height:1.1; color:var(--black); } .b-head .tag { margin-bottom:0; }
+.b-head .b-img { width:auto; max-width:100%; max-height:max(320px,min(480px,calc(100vh - 220px))); margin-inline:auto; }
+.b-bars { display:flex; gap:10px; } .b-bars i { height:5px; width:52px; border-radius:10px; background:var(--orange); } .b-bars i + i { width:140px; background:var(--blue); }
 .b-two { display:grid; grid-template-columns:var(--cols,1fr 1fr); gap:72px; align-items:center; }
 .b-two > * { min-width:0; }
 .b-top { align-items:start; }
-.b-crumb { font-size:16px; line-height:1.5; color:var(--body); }
+.b-crumb { padding:0!important; font-size:16px; line-height:1.5; color:var(--body); }
 .b-crumb ol { list-style:none; display:flex; flex-wrap:wrap; gap:4px 8px; }
 .b-crumb a { color:var(--blue-dark); font-weight:700; }
 
@@ -124,7 +128,7 @@
   .b-h1 { font-size:40px; } .b-h2 { font-size:31px; } .b-p { font-size:17px; } .b-age { font-size:60px; }
   .b-two { grid-template-columns:minmax(0,1fr); gap:36px; }
 
-  .b-head { padding-top:104px; padding-bottom:48px; }
+  .b-head { padding-top:96px; padding-bottom:40px; } .b-head .b-img { max-height:340px; }
 
   .b-cards { display:block; margin-top:14px; }
   .b-card { padding:22px 22px 26px; display:none; }
