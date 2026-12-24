@@ -4,15 +4,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { programs } from '@/lib/programs-data'
 
-/** Three equal cards in one line on a computer, three age tabs on a phone. */
+/** Three equal cards (blue, white, orange) in one line on a computer, three age tabs on a phone. */
 export default function ProgramsSection() {
   const [on, setOn] = useState(0)
   return (
     <section id="programs" className="b-sec">
       <div className="b-wrap">
         <div className="b-stack b-rv" style={{ '--g': '14px' } as React.CSSProperties}>
-          <div className="b-tag">Programs</div>
-          <h2 className="b-h2">A Learning Journey for Every Young Tech Explorer</h2>
+          <div className="tag tag-orange" style={{ marginBottom: 0 }}>Programs</div>
+          <h2 className="b-h2" style={{ color: 'var(--black)' }}>A Learning Journey for <span style={{ color: 'var(--blue)' }}>Every Young Tech Explorer</span></h2>
+          <div className="b-bars" aria-hidden="true"><i /><i /></div>
           <p className="b-p">A progressive learning journey that grows with your child&apos;s skills, creativity and ambition.</p>
         </div>
         <div className="b-tabs" role="group" aria-label="Choose an age group">
