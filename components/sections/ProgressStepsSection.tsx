@@ -19,11 +19,12 @@ const road = 'M100 66 ' + at.slice(1).map((p, i) => `C${at[i].x + 90} ${at[i].y}
 export default function ProgressStepsSection() {
   const [paused, setPaused] = useState(false)
   return (
-    <section className="b-sec b-pale b-jr" data-off={paused ? '' : undefined}>
+    <section className="b-sec b-grid b-jr" data-off={paused ? '' : undefined}>
       <div className="b-wrap">
         <div className="b-stack" style={{ '--g': '16px' } as React.CSSProperties}>
-          <div className="b-tag">Learning Journey</div>
-          <h2 className="b-h2">From Curious Beginner to Future Problem Solver</h2>
+          <div className="tag tag-blue" style={{ marginBottom: 0 }}>Learning Journey</div>
+          <h2 className="b-h2" style={{ color: 'var(--black)' }}>From Curious Beginner to <span style={{ color: 'var(--blue)' }}>Future Problem Solver</span></h2>
+          <div className="b-bars" aria-hidden="true"><i /><i /></div>
           <div className="b-jhead">
             <span className="b-pc" aria-hidden="true" />
             <button type="button" className="b-jbtn" onClick={() => setPaused(p => !p)}>{paused ? 'Play robot' : 'Pause robot'}</button>
