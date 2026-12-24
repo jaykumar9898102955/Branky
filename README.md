@@ -6,7 +6,7 @@ Full-stack Next.js 14 + MongoDB website with Admin Panel. All brand assets inclu
 - `logo-main.png` — Primary logo (blue, white bg) — Navbar, Footer, Modal
 - `logo-orange.png` — Orange variant logo
 - `logo-blue-bg.png` — White logo on blue bg
-- `logo-icon-blue.png` — B icon blue — About section points, Mentors watermark
+- `logo-icon-blue.png` — B icon blue — About section points
 - `logo-icon-orange.png` — B icon orange — Hero badge, floating icon
 - `logo-icon-small.png` — Small B icon — Admin nav link
 - `app-icon.png` — App icon circle — Favicon, Footer social, CTA badge

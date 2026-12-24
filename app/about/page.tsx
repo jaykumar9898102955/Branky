@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import FacilitySection from '@/components/sections/FacilitySection'
-import MentorsSection from '@/components/sections/MentorsSection'
 import ProgressStepsSection from '@/components/sections/ProgressStepsSection'
 import BeyondProgramsSection from '@/components/sections/BeyondProgramsSection'
 import FreeDemoStrip from '@/components/sections/FreeDemoStrip'
@@ -122,7 +121,6 @@ export default function AboutPage() {
         {/* Section 5 — Facility / Why Branky */}
         <FacilitySection />
 
-        <MentorsSection />
         <FreeDemoStrip />
       </main>
       <Footer />
