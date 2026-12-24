@@ -6,6 +6,7 @@ export type Program = {
   durationISO: string
   img: string
   photo: string
+  photoFull: string
   photoAlt: string
   buildPhoto: { src: string; alt: string; width: number; height: number }
   accent: 'orange' | 'blue'
@@ -27,6 +28,7 @@ export const programs: Program[] = [
     durationISO: 'P12W',
     img: '/assets/4-6 Program image.png',
     photo: '/assets/site/program-4-6.webp',
+    photoFull: '/assets/site/program-4-6-full.webp',
     photoAlt: 'A boy guiding a button-coded robot across a town map',
     buildPhoto: { src: '/assets/site/model-car.webp', alt: 'A yellow and green model car', width: 900, height: 900 },
     accent: 'orange',
@@ -62,6 +64,7 @@ export const programs: Program[] = [
     durationISO: 'PT120H',
     img: '/assets/7-10 Program image.png',
     photo: '/assets/site/program-7-10.webp',
+    photoFull: '/assets/site/program-7-10-full.webp',
     photoAlt: 'A boy adjusting a four-legged walking robot',
     buildPhoto: { src: '/assets/site/geared-tower.webp', alt: 'A tall robot built from beams and gears', width: 900, height: 1350 },
     accent: 'blue',
@@ -96,6 +99,7 @@ export const programs: Program[] = [
     durationISO: 'PT120H',
     img: '/assets/11-14 Program image.png',
     photo: '/assets/site/program-11-14.webp',
+    photoFull: '/assets/site/program-11-14-full.webp',
     photoAlt: 'A boy and a girl building and coding a wheeled robot',
     buildPhoto: { src: '/assets/site/robot-arm.webp', alt: 'A robot arm built from blue construction beams', width: 1100, height: 900 },
     accent: 'blue',
