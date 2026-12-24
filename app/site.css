@@ -41,6 +41,9 @@
 /* ── Page header ── */
 .b-head { position:relative; background:#fff; padding:116px var(--b-gutter) 64px; overflow:clip; }
 .b-head::before,.b-grid::before { content:''; position:absolute; inset:0; background:url('/assets/brand-grid.png') center/cover; opacity:.045; pointer-events:none; }
+/* Line between two white sections; not needed under a blue one */
+.b-grid::after { content:''; position:absolute; inset:0 0 auto; height:5px; background:linear-gradient(90deg,var(--blue),var(--orange),var(--blue)); }
+.b-blue + .b-grid::after { content:none; }
 .b-head .b-h1 { font-size:clamp(34px,3.7vw,54px); line-height:1.1; color:var(--black); } .b-head .tag { margin-bottom:0; }
 .b-head .b-img { width:auto; max-width:100%; max-height:max(320px,min(480px,calc(100vh - 220px))); margin-inline:auto; }
 .b-bars { display:flex; gap:10px; } .b-bars i { height:5px; width:52px; border-radius:10px; background:var(--orange); } .b-bars i + i { width:140px; background:var(--blue); }
