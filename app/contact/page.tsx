@@ -3,7 +3,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ContactCards from '@/components/ui/ContactCards'
 import BookingForm from '@/components/ui/BookingForm'
-import { FormCorners, FormRoad } from '@/components/ui/FormFriends'
+import { FormRobot, FormRoad } from '@/components/ui/FormFriends'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Target, FlaskConical, Zap } from 'lucide-react'
@@ -44,7 +44,7 @@ export default function ContactPage() {
           </div>
           {/* Booking Form */}
           <div className="b-formbox">
-            <FormCorners />
+            <FormRobot />
             <div className="b-formtop"><BookingForm /></div>
           </div>
           <FormRoad />
