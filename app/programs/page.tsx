@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import PageHeader from '@/components/ui/PageHeader'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import ProgramsSection from '@/components/sections/ProgramsSection'
+import ProgramsIntro from '@/components/sections/ProgramsIntro'
 import ProgressStepsSection from '@/components/sections/ProgressStepsSection'
 import FreeDemoStrip from '@/components/sections/FreeDemoStrip'
 import RevealObserver from '@/components/ui/RevealObserver'
 import Image from 'next/image'
+import Link from 'next/link'
 import { programs } from '@/lib/programs-data'
 
 export const metadata: Metadata = {
@@ -54,34 +56,38 @@ const itemListSchema = {
 
 export default function ProgramsPage() {
   return (
-    <>
+    <div className="b-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <RevealObserver />
       <Navbar />
       <main>
-        {/* Page Hero */}
-        <section style={{ padding:'120px 5% 72px', background:'var(--blue)', position:'relative', overflow:'hidden' }}>
-          <div style={{ position:'absolute', top:-40, right:-60, width:'30%', maxWidth:340, opacity:.08, pointerEvents:'none', animation:'blobFloat 10s ease-in-out infinite', filter:'brightness(0) invert(1)' }}>
-            <Image src="/assets/brand-wave.png" alt="" width={647} height={646} style={{ width:'100%', height:'auto' }} />
-          </div>
-          <div style={{ maxWidth:1200, margin:'0 auto', position:'relative', zIndex:1 }}>
-            <div className="tag tag-white">Programs at Branky STEM Labs</div>
-            <h1 className="h-display" style={{ fontSize:'clamp(2rem,2vw,3.4rem)', color:'#fff', marginBottom:16, lineHeight:1.1 }}>
-              Robotics, AI &amp; Coding Programs for Kids<br />
-              <span style={{ color:'var(--orange)' }}>(Ages 4–14) in Vadodara</span>
-            </h1>
-            <div style={{ display:'flex', gap:8, marginBottom:0 }}>
-              <div style={{ height:4, width:40, background:'var(--orange)', borderRadius:8 }} />
-              <div style={{ height:4, width:120, background:'rgba(255,255,255,.35)', borderRadius:8 }} />
-            </div>
-          </div>
-        </section>
+        <PageHeader
+          tag="Programs at Branky STEM Labs"
+          title={<>Robotics, AI &amp; Coding Programs for Kids <span className="b-nowrap">(Ages 4–14)</span> in Vadodara</>}
+          image={{ src:'/assets/site/lab-workbench.webp', alt:'Children building robots around a long blue workbench', width:1000, height:888 }}
+        />
 
-        <ProgramsSection />
+        <section id="programs" className="b-sec" style={{ paddingBottom:24 }}>
+          <div className="b-wrap"><ProgramsIntro /></div>
+        </section>
+        {programs.map((p, i) => (
+          <section key={p.slug} className="b-sec b-prow">
+            <div className={`b-wrap b-two${i % 2 ? ' b-flip' : ''}`}>
+              <div className="b-stack b-rv" style={{ '--g': '20px' } as React.CSSProperties}>
+                <div className="b-age">{p.age.split(' ')[0]}<span> Years</span></div>
+                <h2 className="b-h2">{p.title}</h2>
+                <strong style={{ fontSize:18 }}>{p.duration}</strong>
+                <p className="b-p">{p.shortDescription}</p>
+                <Link href={`/programs/${p.slug}`} className="b-btn b-btn-line">Know More →</Link>
+              </div>
+              <div className="b-rv"><Image className="b-img" src={p.photo} alt={p.photoAlt} width={1000} height={800} /></div>
+            </div>
+          </section>
+        ))}
         <ProgressStepsSection />
         <FreeDemoStrip />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

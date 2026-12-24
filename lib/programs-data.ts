@@ -5,6 +5,9 @@ export type Program = {
   duration: string
   durationISO: string
   img: string
+  photo: string
+  photoAlt: string
+  buildPhoto: { src: string; alt: string; width: number; height: number }
   accent: 'orange' | 'blue'
   featured?: boolean
   shortDescription: string
@@ -23,6 +26,9 @@ export const programs: Program[] = [
     duration: 'Structured Learning Program',
     durationISO: 'P12W',
     img: '/assets/4-6 Program image.png',
+    photo: '/assets/site/program-4-6.webp',
+    photoAlt: 'A boy guiding a button-coded robot across a town map',
+    buildPhoto: { src: '/assets/site/model-car.webp', alt: 'A yellow and green model car', width: 900, height: 900 },
     accent: 'orange',
     featured: true,
     shortDescription: 'An early-childhood STEM program that introduces ages 4–6 to robotics, logic, and interactive technology through play-based learning.',
@@ -55,6 +61,9 @@ export const programs: Program[] = [
     duration: '120 Hours Program',
     durationISO: 'PT120H',
     img: '/assets/7-10 Program image.png',
+    photo: '/assets/site/program-7-10.webp',
+    photoAlt: 'A boy adjusting a four-legged walking robot',
+    buildPhoto: { src: '/assets/site/geared-tower.webp', alt: 'A tall robot built from beams and gears', width: 900, height: 1350 },
     accent: 'blue',
     shortDescription: 'A 120-hour robotics program for ages 7–10 covering electronics, sensors, mechanics, and block coding through real robot-building projects.',
     description: 'Foundation of Robotics Level 1 is a 120-hour structured program for children aged 7–10 in Vadodara. Students learn how robots work by building them — starting with circuit basics, sensor integration, and mechanical assembly, then graduating to block-based programming. By the end of the program, every student has designed and built multiple functioning robots.',
@@ -86,6 +95,9 @@ export const programs: Program[] = [
     duration: '120 Hours Program',
     durationISO: 'PT120H',
     img: '/assets/11-14 Program image.png',
+    photo: '/assets/site/program-11-14.webp',
+    photoAlt: 'A boy and a girl building and coding a wheeled robot',
+    buildPhoto: { src: '/assets/site/robot-arm.webp', alt: 'A robot arm built from blue construction beams', width: 1100, height: 900 },
     accent: 'blue',
     shortDescription: 'A 120-hour robotics and coding program for ages 11–14 combining engineering, electronics, and text-based programming into real-world projects.',
     description: 'The Core Robotics & Coding Program is designed for teenagers aged 11–14 in Vadodara who want a rigorous introduction to engineering and software. Students move from block code to text-based programming, integrate electronics with code, and work through progressively complex robotics engineering challenges. The program builds strong STEM foundations for future academic and career pathways.',

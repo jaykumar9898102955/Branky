@@ -137,10 +137,6 @@ select option { background:#fff; }
   70%  { transform:translateY(-4px) scale(1.03); }
   100% { opacity:1; transform:translateY(0) scale(1); }
 }
-@keyframes ctaPulse {
-  0%,100% { box-shadow:0 0 0 0 rgba(255,147,30,.5); }
-  50%     { box-shadow:0 0 0 14px rgba(255,147,30,0); }
-}
 @keyframes techFloat {
   0%,100% { transform:translateY(0) rotate(0deg); }
   33%     { transform:translateY(-10px) rotate(3deg); }
@@ -174,22 +170,6 @@ select option { background:#fff; }
 .prog-card.orange-accent:hover { border-color:var(--orange); box-shadow:0 28px 56px rgba(255,147,30,.18); }
 
 /* ════════════════════════════════════════════════════
-   PROGRESS STEPS
-   ════════════════════════════════════════════════════ */
-.step-connector { flex:1; height:4px; background:var(--blue-pale); border-radius:4px; overflow:hidden; position:relative; }
-.step-connector-fill {
-  height:100%; width:0; border-radius:4px;
-  background:linear-gradient(90deg,var(--blue),var(--orange));
-  transition:width 1s var(--ease-out-expo);
-}
-.step-connector-fill.animated { width:100%; }
-
-/* ════════════════════════════════════════════════════
-   FREE DEMO STRIP BUTTON
-   ════════════════════════════════════════════════════ */
-.demo-strip-btn { animation:ctaPulse 2.5s ease-in-out infinite; }
-
-/* ════════════════════════════════════════════════════
    FACILITY FEATURE BOXES
    ════════════════════════════════════════════════════ */
 .facility-box {
@@ -199,29 +179,6 @@ select option { background:#fff; }
              box-shadow var(--dur-base), border-color var(--dur-base);
 }
 .facility-box:hover { transform:translateY(-6px); box-shadow:var(--shadow-xl); border-color:var(--blue); }
-
-/* ════════════════════════════════════════════════════
-   BOOKING FORM RADIO PILLS
-   ════════════════════════════════════════════════════ */
-.booking-radio-label {
-  display:inline-flex; align-items:center; gap:8px; padding:9px 18px;
-  border-radius:50px; border:2px solid var(--blue-pale);
-  font-family:'Karla',sans-serif; font-weight:700; font-size:.87rem;
-  color:var(--gray); cursor:pointer; transition:all var(--dur-fast);
-}
-.booking-radio-label:has(input:checked) { background:var(--blue); border-color:var(--blue); color:#fff; }
-.booking-radio-label:hover:not(:has(input:checked)) { border-color:var(--blue); color:var(--blue); }
-.booking-radio-label input { display:none; }
-
-/* ════════════════════════════════════════════════════
-   CONTACT CARDS
-   ════════════════════════════════════════════════════ */
-.contact-card {
-  background:#fff; border-radius:var(--radius-card); border:2px solid var(--blue-pale);
-  padding:28px 24px; display:flex; flex-direction:column; gap:10px;
-  transition:all var(--dur-base) var(--ease-card);
-}
-.contact-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-xl); border-color:var(--blue); }
 
 /* ════════════════════════════════════════════════════
    BACK LINK (breadcrumb nav in page heroes)

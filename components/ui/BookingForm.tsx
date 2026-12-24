@@ -1,6 +1,5 @@
 'use client'
-import { useState } from 'react'
-import { CheckCircle, BadgeCheck, Phone, Mail } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 const ageGroups = ['4–6 Years', '7–10 Years', '11–14 Years']
 const programOptions = [
@@ -11,24 +10,56 @@ const programOptions = [
 ]
 const timeSlots = ['Morning', 'Afternoon', 'Evening']
 
-export default function BookingForm() {
-  const [form, setForm] = useState({
-    childName:'', parentName:'', phone:'', schoolName:'',
-    ageGroup:'', program:'', demoDate:'', timeSlot:'', city:'Vadodara', message:''
-  })
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
-  const [error, setError] = useState('')
+const empty = {
+  childName:'', parentName:'', phone:'', schoolName:'',
+  ageGroup:'', program:'', demoDate:'', timeSlot:'', city:'Vadodara', message:''
+}
+type Key = keyof typeof empty
 
-  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]:v }))
+// Required fields, in page order, with the message shown when one is wrong
+const required: Partial<Record<Key, string>> = {
+  childName: 'Please enter your child’s name.',
+  parentName: 'Please enter your name.',
+  phone: 'Please enter a 10-digit phone number.',
+  ageGroup: 'Please choose an age group.',
+  program: 'Please choose a program, or “Not Sure”.',
+}
+const isGood = (k: Key, v: string) => k === 'phone' ? v.replace(/\D/g, '').length >= 10 : v.trim().length > 0
+
+export default function BookingForm() {
+  const [form, setForm] = useState(empty)
+  const [checked, setChecked] = useState<Partial<Record<Key, boolean>>>({})
+  const [phase, setPhase] = useState<'idle' | 'wait' | 'sent'>('idle')
+  const [error, setError] = useState('')
+  const [today, setToday] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
+  const sentRef = useRef<HTMLDivElement>(null)
+
+  // Set in the browser: the page itself is built once, so a date in the HTML would go stale
+  useEffect(() => setToday(new Date().toLocaleDateString('en-CA')), [])
+
+  // The long form is replaced by a short message, so bring that message into view
+  useEffect(() => {
+    if (phase !== 'sent') return
+    sentRef.current?.scrollIntoView({ block:'center' })
+    sentRef.current?.focus({ preventScroll:true })
+  }, [phase])
+
+  const set = (k: Key, v: string) => setForm(f => ({ ...f, [k]: v }))
+  const check = (k: Key) => setChecked(c => ({ ...c, [k]: true }))
+  const state = (k: Key) => !required[k] || !checked[k] ? undefined : isGood(k, form[k]) ? 'ok' : 'bad'
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if(!form.childName || !form.parentName || !form.phone || !form.ageGroup || !form.program) {
-      setError('Please fill in all required fields.')
+    if (phase !== 'idle') return
+    const keys = Object.keys(required) as Key[]
+    setChecked(Object.fromEntries(keys.map(k => [k, true])))
+    const bad = keys.find(k => !isGood(k, form[k]))
+    if (bad) {
+      formRef.current?.querySelector<HTMLElement>(`[name="${bad}"]`)?.focus()
       return
     }
-    setLoading(true); setError('')
+    setPhase('wait'); setError('')
     try {
       const res = await fetch('/api/registrations', {
         method:'POST',
@@ -40,7 +71,7 @@ export default function BookingForm() {
           email: '',
           age: form.ageGroup,
           program: form.program,
-          city: form.city,
+          city: form.city.trim() || 'Vadodara', // the API needs a city
           source: 'Website',
           message: [
             form.schoolName ? `School: ${form.schoolName}` : '',
@@ -50,116 +81,115 @@ export default function BookingForm() {
           ].filter(Boolean).join(' | ')
         })
       })
-      if(res.ok) setSuccess(true)
-      else { const d = await res.json(); setError(d.error || 'Something went wrong. Please try again.') }
+      if (res.ok) { setPhase('sent'); return }
+      const d = await res.json()
+      setError(d.error || 'Something went wrong. Please try again.')
     } catch { setError('Network error. Please try again.') }
-    setLoading(false)
+    setPhase('idle')
   }
 
-  if(success) {
+  if (phase === 'sent') {
     return (
-      <div style={{ textAlign:'center', padding:'64px 32px', background:'var(--green-pale,#d1fae5)', borderRadius:28, border:'2px solid rgba(16,185,129,.3)' }}>
-        <div style={{ width:72, height:72, background:'rgba(16,185,129,.15)', borderRadius:50, display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 16px', animation:'successPop .6s ease both' }}>
-          <CheckCircle size={36} style={{ color:'#10b981' }} />
+      <div className="b-panel">
+        <div ref={sentRef} tabIndex={-1} className="b-stack b-sent" role="status">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="48" cy="48" r="46" fill="var(--pale)" />
+            <path d="M26 50 42 66 71 33" pathLength={1} stroke="var(--orange)" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <h2 className="b-h2">Demo Session Booked!</h2>
+          <p className="b-p">Thank you! Our team will call you within 24 hours to confirm your Free Demo Session.</p>
+          <button type="button" className="b-btn b-btn-line" onClick={() => { setForm(empty); setChecked({}); setPhase('idle') }}>Book for another child</button>
         </div>
-        <h3 className="h-display" style={{ fontSize:'1.6rem', color:'var(--black)', marginBottom:12 }}>Demo Session Booked!</h3>
-        <p style={{ color:'var(--gray)', lineHeight:1.75, marginBottom:8 }}>
-          Thank you! Our team will call you within 24 hours to confirm your Free Demo Session.
-        </p>
-        <p style={{ fontSize:'.85rem', color:'var(--gray-mid)', display:'flex', alignItems:'center', justifyContent:'center', gap:16, flexWrap:'wrap' }}>
-          <span style={{ display:'inline-flex', alignItems:'center', gap:6 }}><Phone size={14} /> +91 91044 01104</span>
-          <span style={{ display:'inline-flex', alignItems:'center', gap:6 }}><Mail size={14} /> brankystemlab@gmail.com</span>
-        </p>
       </div>
     )
   }
 
-  const field = (label: string, required: boolean, children: React.ReactNode) => (
-    <div>
-      <label style={{ display:'block', fontSize:'.85rem', fontWeight:800, color:'var(--text)', marginBottom:8 }}>
-        {label}{required && <span style={{ color:'var(--orange)' }}> *</span>}
-      </label>
-      {children}
+  const optional = <span> (optional)</span>
+  const problem = (k: Key) => state(k) === 'bad' && <div id={`${k}-err`} className="b-err" role="alert">{required[k]}</div>
+  const aria = (k: Key) => ({
+    'aria-required': required[k] ? true : undefined,
+    'aria-invalid': state(k) === 'bad' || undefined,
+    'aria-describedby': state(k) === 'bad' ? `${k}-err` : undefined,
+  })
+
+  const text = (k: Key, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <div className="b-fld" data-v={state(k)}>
+      <label className="b-label" htmlFor={k}>{label}{!required[k] && optional}</label>
+      <input id={k} name={k} value={form[k]} onChange={e => set(k, e.target.value)} onBlur={() => form[k] && check(k)} autoComplete="off" {...aria(k)} {...props} />
+      {state(k) === 'ok' && (
+        <svg className="b-ok" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <path d="M4 11.5 9 16.5 18 6" pathLength={1} stroke="#177245" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+      {problem(k)}
     </div>
   )
 
-  const radioGroup = (key: string, opts: string[]) => (
-    <div style={{ display:'flex', flexWrap:'wrap', gap:10 }}>
-      {opts.map(o => (
-        <label key={o} className="booking-radio-label">
-          <input type="radio" name={key} value={o} checked={form[key as keyof typeof form]===o} onChange={() => set(key, o)} />
-          {o}
-        </label>
-      ))}
-    </div>
+  const choices = (k: Key, label: string, options: string[]) => (
+    <fieldset className="b-fld" data-v={state(k)} aria-describedby={state(k) === 'bad' ? `${k}-err` : undefined}>
+      <legend className="b-label">{label}{!required[k] && optional}</legend>
+      <div className="b-opts">
+        {options.map(o => (
+          <label key={o} className="b-opt">
+            <input type="radio" name={k} value={o} checked={form[k] === o} onChange={() => set(k, o)} />{o}
+          </label>
+        ))}
+      </div>
+      {problem(k)}
+    </fieldset>
   )
 
   return (
-    <form onSubmit={submit} style={{ background:'#fff', borderRadius:28, border:'2px solid var(--blue-pale)', padding:'48px 44px', boxShadow:'0 16px 48px rgba(29,92,227,.08)' }} className="booking-form">
-      {/* Gradient top bar */}
-      <div style={{ height:5, background:'linear-gradient(90deg,var(--blue),var(--orange))', borderRadius:'4px 4px 0 0', margin:'-48px -44px 40px', position:'relative', zIndex:1 }} className="form-bar" />
-
-      <h2 className="h-display" style={{ fontSize:'clamp(1.4rem,2.5vw,2rem)', color:'var(--black)', marginBottom:8 }}>
-        Book Your Child's Free Demo Session
-      </h2>
-      <p style={{ fontSize:'.92rem', color:'var(--gray)', lineHeight:1.7, marginBottom:36 }}>
+    <form ref={formRef} onSubmit={submit} className="b-panel b-form" noValidate>
+      <h2 className="b-h2">Book Your Child&apos;s Free Demo Session</h2>
+      <p className="b-p" style={{ fontSize:17 }}>
         Experience hands-on learning in AI, Robotics, Coding &amp; Future Technologies at Branky STEM Labs.
       </p>
 
-      {error && (
-        <div style={{ padding:'14px 18px', background:'#fef2f2', border:'2px solid #fca5a5', borderRadius:14, marginBottom:24, fontSize:'.9rem', color:'#dc2626', fontWeight:700 }}>
-          {error}
-        </div>
-      )}
-
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:20, marginBottom:28 }} className="form-grid-2">
-        {field("Child's Name", true, <input value={form.childName} onChange={e=>set('childName',e.target.value)} placeholder="Enter child's full name" />)}
-        {field("Parent / Guardian Name", true, <input value={form.parentName} onChange={e=>set('parentName',e.target.value)} placeholder="Enter parent's name" />)}
-        {field("Contact Number", true, <input type="tel" value={form.phone} onChange={e=>set('phone',e.target.value)} placeholder="+91 XXXXX XXXXX" />)}
-        {field("Child's School Name", false, <input value={form.schoolName} onChange={e=>set('schoolName',e.target.value)} placeholder="School name (optional)" />)}
+      <div className="b-row">
+        {text('childName', 'Child’s Name')}
+        {text('parentName', 'Parent / Guardian Name', { autoComplete:'name' })}
+      </div>
+      <div className="b-row">
+        {text('phone', 'Contact Number', { type:'tel', autoComplete:'tel', placeholder:'+91 XXXXX XXXXX' })}
+        {text('schoolName', 'Child’s School Name')}
       </div>
 
-      <div style={{ display:'flex', flexDirection:'column', gap:24, marginBottom:28 }}>
-        {field("Child's Age Group", true, radioGroup('ageGroup', ageGroups))}
-        {field("Select Program Interested In", true, radioGroup('program', programOptions))}
+      {choices('ageGroup', 'Child’s Age Group', ageGroups)}
+
+      <div className="b-fld" data-v={state('program')}>
+        <label className="b-label" htmlFor="program">Select Program Interested In</label>
+        <select id="program" name="program" value={form.program} onChange={e => { set('program', e.target.value); check('program') }} {...aria('program')}>
+          <option value="">Choose a program</option>
+          {programOptions.map(o => <option key={o}>{o}</option>)}
+        </select>
+        {problem('program')}
       </div>
 
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:20, marginBottom:28 }} className="form-grid-2">
-        {field("Preferred Demo Date", false,
-          <input type="date" value={form.demoDate} onChange={e=>set('demoDate',e.target.value)}
-            min={new Date().toISOString().split('T')[0]} />
-        )}
-        {field("City", false, <input value={form.city} onChange={e=>set('city',e.target.value)} placeholder="Vadodara" />)}
+      <div className="b-row">
+        {text('demoDate', 'Preferred Demo Date', { type:'date', min: today || undefined })}
+        {text('city', 'City', { autoComplete:'address-level2', placeholder:'Vadodara' })}
       </div>
 
-      {field("Preferred Time Slot", false, radioGroup('timeSlot', timeSlots))}
+      {choices('timeSlot', 'Preferred Time Slot', timeSlots)}
 
-      <div style={{ marginTop:24, marginBottom:32 }}>
-        <label style={{ display:'block', fontSize:'.85rem', fontWeight:800, color:'var(--text)', marginBottom:8 }}>
-          Any Questions / Message? <span style={{ fontWeight:400, color:'var(--gray-mid)' }}>(Optional)</span>
-        </label>
-        <textarea rows={4} value={form.message} onChange={e=>set('message',e.target.value)}
+      <div className="b-fld">
+        <label className="b-label" htmlFor="message">Any Questions / Message?{optional}</label>
+        <textarea id="message" name="message" rows={4} value={form.message} onChange={e => set('message', e.target.value)}
           placeholder="Tell us anything you'd like us to know — about your child's interests, current skills, questions etc." />
       </div>
 
-      <button type="submit" className="btn btn-orange btn-lg" disabled={loading}
-        style={{ width:'100%', justifyContent:'center', opacity:loading?.8:1, transition:'opacity .2s' }}>
-        {loading ? 'Booking...' : "Reserve My Child's Free Demo Session →"}
+      {error && <div className="b-err" role="alert">{error}</div>}
+
+      <button type="submit" className="b-btn b-send" disabled={phase === 'wait'}>
+        {phase === 'wait' && (
+          <svg className="b-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 1-9 9" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          </svg>
+        )}
+        {phase === 'wait' ? 'Booking...' : 'Reserve My Child’s Free Demo Session →'}
       </button>
-
-      <p style={{ textAlign:'center', fontSize:'.78rem', color:'var(--gray-mid)', marginTop:16, display:'flex', alignItems:'center', justifyContent:'center', gap:6 }}>
-        <BadgeCheck size={14} style={{ color:'var(--blue)', flexShrink:0 }} />
-        Your information is safe. We never share your data.
-      </p>
-
-      <style dangerouslySetInnerHTML={{__html:`
-        .booking-form .form-grid-2 { grid-template-columns:1fr 1fr; }
-        @media(max-width:600px){
-          .booking-form{padding:32px 24px!important;}
-          .booking-form .form-bar{margin:-32px -24px 32px!important;}
-          .booking-form .form-grid-2{grid-template-columns:1fr!important;}
-        }
-      `}} />
+      <p className="b-p" style={{ fontSize:16 }}>Your information is safe. We never share your data.</p>
     </form>
   )
 }

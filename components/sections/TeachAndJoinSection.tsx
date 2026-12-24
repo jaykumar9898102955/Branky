@@ -76,12 +76,11 @@ export default function TeachAndJoinSection() {
               <div className="t-dot t-dot-2" />
               <div className="t-dot t-dot-3" />
               <Image
-                src="/assets/image2.png"
+                src="/assets/site/student-portrait.webp"
                 alt="Branky STEM student"
-                width={520}
-                height={640}
+                width={1100}
+                height={733}
                 className="t-photo"
-                priority
               />
             </div>
 
@@ -117,7 +116,7 @@ export default function TeachAndJoinSection() {
           alt=""
           width={647}
           height={646}
-          className="join-wave"
+          className="join-wave b-plx"
           aria-hidden="true"
         />
         <div className="c-wrap">
@@ -247,7 +246,7 @@ const STYLES = `
 .join {
   padding:72px 5% 88px;
   background:var(--blue);
-  position:relative; overflow:hidden;
+  position:relative; overflow:clip;
 }
 .join-logo-icon {
   position:absolute; top:100px; left:87%; z-index:2;
@@ -500,10 +499,10 @@ const STYLES = `
 .j-age-badge {
     position:absolute;
     display:inline-block;
-    margin-top:12px;
+    margin-top:0;
     transform:rotate(4deg);
-    top: -50px;
-    right: 13%;
+    top: -51px;
+    right: 6%;
   }
 }
 `

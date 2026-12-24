@@ -14,13 +14,13 @@ const features: { IC: LucideIcon; label: string; desc: string }[] = [
 
 export default function FacilitySection() {
   return (
-    <section style={{ background:'var(--gray-xlight)', padding:'96px 5%', position:'relative', overflow:'hidden' }}>
+    <section style={{ background:'var(--gray-xlight)', padding:'96px 5%', position:'relative', overflow:'clip' }}>
       <div style={{ maxWidth:1200, margin:'0 auto', display:'grid', gridTemplateColumns:'1fr 1fr', gap:'7%', alignItems:'center' }} className="facility-layout">
 
         {/* LEFT — Image with floating feature boxes */}
         <div className="reveal-left" style={{ position:'relative' }}>
-          <div style={{ borderRadius:32, overflow:'hidden', boxShadow:'0 36px 80px rgba(29,92,227,.14)' }}>
-            <Image src="/assets/lab.jpeg" alt="Branky STEM Labs facility" width={1080} height={1440} style={{ width:'100%', height:'clamp(300px,45vw,480px)', objectFit:'cover', objectPosition:'top', display:'block' }} />
+          <div style={{ borderRadius:32, overflow:'clip', boxShadow:'0 36px 80px rgba(29,92,227,.14)' }}>
+            <Image className="b-zoom" src="/assets/site/lab-front.webp" alt="Branky STEM Labs facility" width={1080} height={1440} style={{ width:'100%', height:'clamp(300px,45vw,480px)', objectFit:'cover', objectPosition:'top', display:'block' }} />
             <div style={{ position:'absolute', inset:0, background:'linear-gradient(to top,rgba(29,92,227,.18) 0%,transparent 60%)', pointerEvents:'none' }} />
           </div>
 
@@ -52,7 +52,7 @@ export default function FacilitySection() {
           <div style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'5px 14px', borderRadius:50, background:'rgba(29,92,227,.08)', border:'1.5px solid var(--blue-pale)', fontSize:'.7rem', fontWeight:800, letterSpacing:'.1em', textTransform:'uppercase', color:'var(--blue)', marginBottom:20 }}>
             Branky in Action
           </div>
-          <h2 className="h-display" style={{ fontSize:'clamp(1.6rem,3vw,2.5rem)', color:'var(--black)', marginBottom:16, lineHeight:1.2 }}>
+          <h2 className="h-display" style={{ fontSize:'clamp(1.6rem,3vw,2.5rem)', color:'var(--black)', marginBottom:16, lineHeight:1.2, textWrap:'balance' }}>
             A Space Built for <span style={{ color:'var(--blue)' }}>Curious Minds</span>
           </h2>
           <p style={{ fontSize:'.97rem', color:'var(--gray)', lineHeight:1.75, marginBottom:32, maxWidth:440 }}>
