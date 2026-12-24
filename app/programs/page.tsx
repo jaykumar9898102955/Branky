@@ -2,12 +2,10 @@ import type { Metadata } from 'next'
 import PageHeader from '@/components/ui/PageHeader'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import ProgramsIntro from '@/components/sections/ProgramsIntro'
+import ProgramsSection from '@/components/sections/ProgramsSection'
 import ProgressStepsSection from '@/components/sections/ProgressStepsSection'
 import FreeDemoStrip from '@/components/sections/FreeDemoStrip'
 import RevealObserver from '@/components/ui/RevealObserver'
-import Image from 'next/image'
-import Link from 'next/link'
 import { programs } from '@/lib/programs-data'
 
 export const metadata: Metadata = {
@@ -67,23 +65,7 @@ export default function ProgramsPage() {
           image={{ src:'/assets/site/lab-workbench.webp', alt:'Children building robots around a long blue workbench', width:1000, height:888 }}
         />
 
-        <section id="programs" className="b-sec" style={{ paddingBottom:24 }}>
-          <div className="b-wrap"><ProgramsIntro /></div>
-        </section>
-        {programs.map((p, i) => (
-          <section key={p.slug} className="b-sec b-prow">
-            <div className={`b-wrap b-two${i % 2 ? ' b-flip' : ''}`}>
-              <div className="b-stack b-rv" style={{ '--g': '20px' } as React.CSSProperties}>
-                <div className="b-age">{p.age.split(' ')[0]}<span> Years</span></div>
-                <h2 className="b-h2">{p.title}</h2>
-                <strong style={{ fontSize:18 }}>{p.duration}</strong>
-                <p className="b-p">{p.shortDescription}</p>
-                <Link href={`/programs/${p.slug}`} className="b-btn b-btn-line">Know More →</Link>
-              </div>
-              <div className="b-rv"><Image className="b-img" src={p.photo} alt={p.photoAlt} width={1000} height={800} /></div>
-            </div>
-          </section>
-        ))}
+        <ProgramsSection />
         <ProgressStepsSection />
         <FreeDemoStrip />
       </main>

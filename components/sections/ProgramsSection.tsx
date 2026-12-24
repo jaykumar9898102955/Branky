@@ -3,15 +3,18 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { programs } from '@/lib/programs-data'
-import ProgramsIntro from '@/components/sections/ProgramsIntro'
 
-/** Three cards side by side on a computer, three age tabs on a phone. */
+/** Three equal cards in one line on a computer, three age tabs on a phone. */
 export default function ProgramsSection() {
   const [on, setOn] = useState(0)
   return (
     <section id="programs" className="b-sec">
       <div className="b-wrap">
-        <ProgramsIntro />
+        <div className="b-stack b-rv" style={{ '--g': '14px' } as React.CSSProperties}>
+          <div className="b-tag">Programs</div>
+          <h2 className="b-h2">A Learning Journey for Every Young Tech Explorer</h2>
+          <p className="b-p">A progressive learning journey that grows with your child&apos;s skills, creativity and ambition.</p>
+        </div>
         <div className="b-tabs" role="group" aria-label="Choose an age group">
           {programs.map((p, i) => (
             <button key={p.slug} type="button" className="b-tab" aria-pressed={i === on} onClick={() => setOn(i)}>{p.age}</button>
