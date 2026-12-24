@@ -1,64 +1,142 @@
+'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-
-const quickLinks = [
-  ['Home', '/'],
-  ['About Us', '/about'],
-  ['Programs & Courses', '/programs'],
-  ['Our Labs & Facilities', '/our-labs'],
-  ['AI & Robotics Bootcamp', '/bootcamp-workshops'],
-  ['Contact Us', '/contact'],
-]
-const programs = [
-  ['STEM Foundations', '(4–6 Yrs)', '/programs/stem-foundations'],
-  ['Foundation of Robotics L1', '(7–10)', '/programs/foundation-of-robotics'],
-  ['Core Robotics & Coding', '(11–14)', '/programs/core-robotics-coding'],
-]
+import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react'
 
 export default function Footer() {
+  const programs = [
+    ['STEM Foundations (4–6 Yrs)', '/programs/stem-foundations'],
+    ['Foundation of Robotics L1 (7–10)', '/programs/foundation-of-robotics'],
+    ['Core Robotics & Coding (11–14)', '/programs/core-robotics-coding'],
+  ]
+  const quickLinks = [
+    ['Home', '/'],
+    ['About Us', '/about'],
+    ['Programs & Courses', '/programs'],
+    ['Our Labs & Facilities', '/our-labs'],
+    ['AI & Robotics Bootcamp', '/bootcamp-workshops'],
+    ['Contact Us', '/contact'],
+  ]
+
   return (
-    <footer className="b-foot">
-      <div className="b-wrap">
-        <div className="b-foot-grid">
-          <div className="b-stack" style={{ '--g': '16px' } as React.CSSProperties}>
-            <Image src="/assets/site/logo-white.webp" alt="Branky STEM Labs" width={500} height={197} style={{ width:160, height:'auto', marginLeft:-6 }} />
-            <p className="b-p">
-              Vadodara&apos;s full-fledged AI, Robotics &amp; Coding centre for ages 4–14, built around hands-on learning, smart labs and real technology exposure.
-            </p>
-            {/* TODO: add social links when accounts are live */}
-            <a href="https://wa.me/919104401104" target="_blank" rel="noopener noreferrer" className="b-btn">WhatsApp Us</a>
-          </div>
+    <footer style={{ background:'#0d0d0d',color:'#fff',position:'relative',overflow:'hidden' }}>
+      <div style={{ height:5,background:'linear-gradient(90deg,var(--orange),var(--blue),var(--orange))' }} />
 
-          <div>
-            <h2>Quick Links</h2>
-            <ul>{quickLinks.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul>
-          </div>
-
-          <div>
-            <h2>Programs</h2>
-            <ul>
-              {programs.map(([label, age, href]) => <li key={href}><Link href={href}>{label} <span className="b-nowrap">{age}</span></Link></li>)}
-              <li><Link href="/contact" className="b-foot-cta">Book Free Demo</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Contact</h2>
-            <ul>
-              <li>
-                <a href="https://maps.app.goo.gl/h4HwoN54xdgM5zEL6" target="_blank" rel="noopener noreferrer">
-                  A-5, Shivangi Society, Opp. Time Square, Ashwamegh Nagar, Tandalja, <span className="b-nowrap">Vadodara – 390020</span>
-                </a>
-              </li>
-              <li><a href="tel:+919104401104">+91 91044 01104</a></li>
-              <li><a href="tel:+917567878715">+91 75678 78715</a></li>
-              <li><a href="mailto:brankystemlab@gmail.com">brankystemlab@gmail.com</a></li>
-              <li><span>Mon–Sat 5PM – 7PM</span></li>
-            </ul>
-          </div>
-        </div>
-        <p className="b-copy">© 2026 Branky STEM Labs. All rights reserved.</p>
+      {/* Brand wave decoration */}
+      <div style={{ position:'absolute',left:-40,bottom:40,width:'18%',maxWidth:180,opacity:.05,pointerEvents:'none',transform:'scaleX(-1)' }}>
+        <Image src="/assets/brand-wave.png" alt="" width={647} height={646} style={{ width:'100%',height:'auto',filter:'brightness(0) invert(1)' }} />
       </div>
+
+      <div className='footer-wrapper' style={{ maxWidth:1200,margin:'0 auto',padding:'64px 0',display:'grid',gridTemplateColumns:'2fr 1.2fr 1fr 1.2fr',gap:'4%' }}>
+
+        {/* Column 1 — Brand */}
+        <div>
+          <Image src="/assets/logo-15.png" alt="Branky STEM Labs" width={717} height={283} style={{ objectFit:'contain',marginBottom:18,filter:'brightness(0) invert(1)',width:150,height:'auto' }} />
+          <p style={{ fontSize:'.87rem',color:'rgba(255,255,255,.5)',lineHeight:1.8,marginBottom:24,maxWidth:280 }}>
+            Vadodara's full-fledged AI, Robotics &amp; Coding centre for ages 4–14, built around hands-on learning, smart labs and real technology exposure.
+          </p>
+          {/* TODO: add social links when accounts are live */}
+          <a href="https://wa.me/919104401104" target="_blank" rel="noopener noreferrer"
+            style={{ display:'inline-flex',alignItems:'center',gap:8,padding:'8px 16px',background:'rgba(37,211,102,.15)',border:'1.5px solid rgba(37,211,102,.3)',borderRadius:50,textDecoration:'none',color:'#25d366',fontSize:'.82rem',fontWeight:700,transition:'all .3s' }}
+            onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.background='rgba(37,211,102,.25)';}}
+            onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.background='rgba(37,211,102,.15)';}}>
+            <MessageCircle size={15} /> WhatsApp Us
+          </a>
+        </div>
+
+        {/* Column 2 — Quick Links */}
+        <div>
+          <h4 style={{ fontWeight:400,fontSize:'1rem',marginBottom:18,color:'rgba(255,255,255,.9)' }}>Quick Links</h4>
+          <ul style={{ listStyle:'none',display:'flex',flexDirection:'column',gap:11 }}>
+            {quickLinks.map(([label,href]) => (
+              <li key={label}>
+                <Link href={href} style={{ fontSize:'.84rem',color:'rgba(255,255,255,.45)',textDecoration:'none',transition:'color .25s',display:'flex',alignItems:'center',gap:6 }}
+                  onMouseEnter={e=>e.currentTarget.style.color='var(--orange)'}
+                  onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,.45)'}>
+                  <span style={{ width:4,height:4,borderRadius:'50%',background:'var(--orange)',flexShrink:0 }} />
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Column 3 — Programs */}
+        <div>
+          <h4 style={{ fontWeight:400,fontSize:'1rem',marginBottom:18,color:'rgba(255,255,255,.9)' }}>Programs</h4>
+          <ul style={{ listStyle:'none',display:'flex',flexDirection:'column',gap:11 }}>
+            {programs.map(([label,href]) => (
+              <li key={label}>
+                <Link href={href} style={{ fontSize:'.82rem',color:'rgba(255,255,255,.45)',textDecoration:'none',transition:'color .25s',lineHeight:1.45 }}
+                  onMouseEnter={e=>e.currentTarget.style.color='var(--blue-light)'}
+                  onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,.45)'}>{label}</Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/contact" style={{ fontSize:'.84rem',color:'var(--orange)',fontWeight:800,textDecoration:'none',display:'flex',alignItems:'center',gap:6,transition:'opacity .25s' }}
+                onMouseEnter={e=>e.currentTarget.style.opacity='.8'}
+                onMouseLeave={e=>e.currentTarget.style.opacity='1'}>
+                ✦ Book Free Demo
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 4 — Contact */}
+        <div>
+          <h4 style={{ fontWeight:400,fontSize:'1rem',marginBottom:18,color:'rgba(255,255,255,.9)' }}>Contact</h4>
+          <ul style={{ listStyle:'none',display:'flex',flexDirection:'column',gap:14 }}>
+            <li style={{ display:'flex',alignItems:'flex-start',gap:8 }}>
+              <MapPin size={14} style={{ color:'var(--orange)',marginTop:3,flexShrink:0 }} />
+              <a href="https://maps.app.goo.gl/h4HwoN54xdgM5zEL6" target="_blank" rel="noopener noreferrer"
+                style={{ fontSize:'.82rem',color:'rgba(255,255,255,.5)',lineHeight:1.6,textDecoration:'none',transition:'color .25s' }}
+                onMouseEnter={e=>{const el=e.currentTarget as HTMLElement;el.style.color='var(--orange)';}}
+                onMouseLeave={e=>{const el=e.currentTarget as HTMLElement;el.style.color='rgba(255,255,255,.5)';}}>
+                A-5, Shivangi Society, Opp. Time Square,<br/>Ashwamegh Nagar, Tandalja,<br/>Vadodara – 390020
+              </a>
+            </li>
+            {([
+              {IC:Phone, t:'+91 91044 01104', href:'tel:+919104401104'},
+              {IC:Phone, t:'+91 75678 78715', href:'tel:+917567878715'},
+              {IC:Mail, t:'brankystemlab@gmail.com', href:'mailto:brankystemlab@gmail.com'},
+              {IC:Clock, t:'Mon–Sat  5PM – 7PM', href:null},
+            ] as const).map(({IC,t,href}) => (
+              <li key={t}>
+                {href ? (
+                  <a href={href} style={{ fontSize:'.82rem',color:'rgba(255,255,255,.45)',textDecoration:'none',transition:'color .25s',display:'flex',alignItems:'center',gap:8 }}
+                    onMouseEnter={e=>e.currentTarget.style.color='var(--orange)'}
+                    onMouseLeave={e=>e.currentTarget.style.color='rgba(255,255,255,.45)'}><IC size={13} style={{flexShrink:0}}/>{t}</a>
+                ) : (
+                  <span style={{ fontSize:'.82rem',color:'rgba(255,255,255,.35)',display:'flex',alignItems:'center',gap:8 }}><IC size={13} style={{flexShrink:0}}/>{t}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div style={{ maxWidth:1200,margin:'0 auto',padding:'18px 28px',borderTop:'1px solid rgba(255,255,255,.07)',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:10 }}>
+        <p style={{ fontSize:'.78rem',color:'rgba(255,255,255,.28)' }}>© 2026 Branky STEM Labs. All rights reserved.</p>
+      </div>
+
+      <style dangerouslySetInnerHTML={{__html:`
+        @media(max-width:860px){
+          footer>div:nth-child(2){grid-template-columns:1fr 1fr!important;padding:48px 20px 32px!important;gap:36px!important;}
+          footer>div:last-child{padding:14px 20px 24px!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;}
+          footer>div:nth-child(2)>div:first-child{grid-column:1/-1;}
+        }
+        @media(max-width:576px){
+           .footer-wrapper{
+             margin: 0 auto;
+             padding: 64px 5% 36px !important;
+             display: flex !important;
+             gap: 3rem !important;
+             flex-direction: column !important;
+            }
+        @media(max-width:480px){
+          footer>div:nth-child(2){grid-template-columns:1fr!important;gap:24px!important;padding:36px 20px 24px!important;}
+        }
+      `}} />
     </footer>
   )
 }
