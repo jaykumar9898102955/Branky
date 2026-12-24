@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 // @ts-ignore: Allow side-effect CSS import without type declarations
 import './globals.css'
+import './site.css'
 import ClientShell from '@/components/ui/ClientShell'
 import { programs } from '@/lib/programs-data'
 

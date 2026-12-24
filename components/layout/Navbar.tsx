@@ -76,6 +76,8 @@ export default function Navbar() {
 
       <style>{`
         .desktop-nav { display:flex!important; }
+        .desktop-nav a { white-space:nowrap; }
+        @media(max-width:1000px) { body nav:has(.hamburger) { padding:0 4%!important; } }
         .hamburger { display:none!important; }
         @media(max-width:860px) {
           .desktop-nav { display:none!important; }

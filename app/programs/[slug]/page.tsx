@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import PageHeader from '@/components/ui/PageHeader'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import FreeDemoStrip from '@/components/sections/FreeDemoStrip'
-import RevealObserver from '@/components/ui/RevealObserver'
+import TickList from '@/components/ui/TickList'
 import Image from 'next/image'
 import Link from 'next/link'
 import { programs, getProgramBySlug } from '@/lib/programs-data'
-import { CheckCircle, Clock, Users } from 'lucide-react'
 
 export function generateStaticParams() {
   return programs.map(p => ({ slug: p.slug }))
@@ -95,141 +95,81 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
     ],
   }
 
-  const accentColor = program.accent === 'orange' ? 'var(--orange)' : 'var(--blue)'
-  const accentPale = program.accent === 'orange' ? 'var(--orange-pale)' : 'var(--blue-pale)'
-  const btnClass = program.accent === 'orange' ? 'btn btn-orange btn-lg' : 'btn btn-blue btn-lg'
+  const facts = [
+    ['Age Group', program.age],
+    ['Duration', program.duration],
+    ['Batch Size', '8–12 Students'],
+    ['Location', 'Tandalja, Vadodara'],
+  ]
 
   return (
-    <>
+    <div className="b-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <RevealObserver />
       <Navbar />
       <main>
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" style={{ padding: '80px 5% 0', background: 'linear-gradient(135deg,var(--blue-xpale) 0%,#fff 60%)' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-            <ol style={{ listStyle: 'none', display: 'flex', gap: 8, alignItems: 'center', fontSize: '.82rem', color: 'var(--gray)', flexWrap: 'wrap' }}>
-              <li><Link href="/" style={{ color: 'var(--blue)', textDecoration: 'none' }}>Home</Link></li>
-              <li style={{ opacity: .5 }}>›</li>
-              <li><Link href="/programs" style={{ color: 'var(--blue)', textDecoration: 'none' }}>Programs</Link></li>
-              <li style={{ opacity: .5 }}>›</li>
-              <li style={{ color: 'var(--text)', fontWeight: 600 }}>{program.title}</li>
-            </ol>
-          </div>
-        </nav>
+        <PageHeader
+          tag={`Ages ${program.age} · ${program.duration}`}
+          title={program.title}
+          text={program.description}
+          image={{ src: program.photo, alt: program.photoAlt, width: 1000, height: 800 }}
+          crumb={
+            <nav aria-label="Breadcrumb" className="b-crumb">
+              <ol>
+                <li><Link href="/">Home</Link></li>
+                <li aria-hidden="true">›</li>
+                <li><Link href="/programs">Programs</Link></li>
+                <li aria-hidden="true">›</li>
+                <li aria-current="page">{program.title}</li>
+              </ol>
+            </nav>
+          }
+        >
+          <Link href="/programs" className="btn btn-outline btn-lg">All Programs</Link>
+        </PageHeader>
 
-        {/* Hero */}
-        <section style={{ padding: '32px 5% 72px', background: 'linear-gradient(135deg,var(--blue-xpale) 0%,#fff 60%)', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', top: -40, right: -60, width: '30%', maxWidth: 340, opacity: .12, pointerEvents: 'none', animation: 'blobFloat 10s ease-in-out infinite' }}>
-            <Image src="/assets/brand-wave.png" alt="" width={647} height={646} style={{ width: '100%', height: 'auto' }} />
-          </div>
-          <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6%', alignItems: 'center' }} className="prog-hero-grid">
-            <div>
-              <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
-                <span style={{ padding: '4px 14px', borderRadius: 50, fontSize: '.75rem', fontWeight: 800, letterSpacing: '.07em', textTransform: 'uppercase', background: accentColor, color: '#fff' }}>
-                  Ages {program.age}
-                </span>
-                <span style={{ padding: '4px 14px', borderRadius: 50, fontSize: '.75rem', fontWeight: 700, background: 'rgba(0,0,0,.07)', color: 'var(--text)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <Clock size={12} /> {program.duration}
-                </span>
-              </div>
-              <h1 className="h-display" style={{ fontSize: 'clamp(1.8rem,3.5vw,3rem)', color: 'var(--black)', marginBottom: 18, lineHeight: 1.1 }}>
-                {program.title}
-              </h1>
-              <p style={{ fontSize: '1.05rem', color: 'var(--gray)', lineHeight: 1.8, marginBottom: 28, maxWidth: 520 }}>
-                {program.description}
-              </p>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <Link href="/contact" className={btnClass}>Book Free Demo →</Link>
-                <Link href="/programs" className="btn btn-outline btn-lg">All Programs</Link>
-              </div>
+        {/* Curriculum */}
+        <section className="b-sec">
+          <div className="b-wrap b-two b-top" style={{ '--cols': 'minmax(0,1fr) minmax(0,1.5fr)' } as React.CSSProperties}>
+            <div className="b-stack b-rv" style={{ '--g': '14px' } as React.CSSProperties}>
+              <div className="b-tag">Curriculum</div>
+              <h2 className="b-h2">What Students Learn &amp; Build</h2>
             </div>
-            <div style={{ borderRadius: 24, overflow: 'hidden', boxShadow: '0 24px 56px rgba(29,92,227,.14)', position: 'relative' }}>
-              <Image
-                src={program.img}
-                alt={`Students in the ${program.title} at Branky STEM Labs, Vadodara`}
-                width={560}
-                height={400}
-                style={{ width: '100%', height: 400, objectFit: 'cover', objectPosition: 'top', display: 'block' }}
-                priority
-              />
-            </div>
+            <ol className="b-rows">
+              {program.curriculum.map((item, i) => (
+                <li key={item} className="b-rv"><span className="b-n" aria-hidden="true">{i + 1}</span><span>{item}</span></li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        {/* What You'll Learn */}
-        <section style={{ padding: '80px 5%', background: '#fff' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6%' }} className="prog-content-grid">
-
-            {/* Curriculum */}
-            <div className="reveal-left">
-              <div className="tag" style={{ display: 'inline-block', padding: '4px 14px', borderRadius: 50, background: accentPale, color: accentColor, fontSize: '.75rem', fontWeight: 800, letterSpacing: '.07em', textTransform: 'uppercase', marginBottom: 18 }}>
-                Curriculum
-              </div>
-              <h2 className="h-display" style={{ fontSize: 'clamp(1.4rem,2.5vw,2rem)', color: 'var(--black)', marginBottom: 20, lineHeight: 1.2 }}>
-                What Students <span style={{ color: accentColor }}>Learn & Build</span>
-              </h2>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 }}>
-                {program.curriculum.map((item, i) => (
-                  <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, fontSize: '.93rem', color: 'var(--gray)', lineHeight: 1.6 }}>
-                    <CheckCircle size={18} style={{ color: accentColor, flexShrink: 0, marginTop: 2 }} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+        {/* Outcomes */}
+        <section className="b-sec b-blue b-on-blue">
+          <div className="b-wrap b-two">
+            <div className="b-rv">
+              <Image className="b-img" src={program.buildPhoto.src} alt={program.buildPhoto.alt} width={program.buildPhoto.width} height={program.buildPhoto.height} style={{ maxWidth: 460 }} />
             </div>
-
-            {/* Outcomes */}
-            <div className="reveal-right">
-              <div className="tag" style={{ display: 'inline-block', padding: '4px 14px', borderRadius: 50, background: accentPale, color: accentColor, fontSize: '.75rem', fontWeight: 800, letterSpacing: '.07em', textTransform: 'uppercase', marginBottom: 18 }}>
-                Outcomes
-              </div>
-              <h2 className="h-display" style={{ fontSize: 'clamp(1.4rem,2.5vw,2rem)', color: 'var(--black)', marginBottom: 20, lineHeight: 1.2 }}>
-                Skills Your Child <span style={{ color: accentColor }}>Walks Away With</span>
-              </h2>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 14 }}>
-                {program.outcomes.map((item, i) => (
-                  <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, fontSize: '.93rem', color: 'var(--gray)', lineHeight: 1.6 }}>
-                    <CheckCircle size={18} style={{ color: accentColor, flexShrink: 0, marginTop: 2 }} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Quick details */}
-              <div style={{ marginTop: 32, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                {[
-                  { icon: <Users size={18} style={{ color: accentColor }} />, label: 'Age Group', value: program.age },
-                  { icon: <Clock size={18} style={{ color: accentColor }} />, label: 'Duration', value: program.duration },
-                  { icon: <CheckCircle size={18} style={{ color: accentColor }} />, label: 'Batch Size', value: '8–12 Students' },
-                  { icon: <CheckCircle size={18} style={{ color: accentColor }} />, label: 'Location', value: 'Tandalja, Vadodara' },
-                ].map(({ icon, label, value }) => (
-                  <div key={label} style={{ background: 'var(--blue-xpale)', borderRadius: 14, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 10 }}>
-                    {icon}
-                    <div>
-                      <div style={{ fontSize: '.7rem', color: 'var(--gray)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.05em' }}>{label}</div>
-                      <div style={{ fontSize: '.88rem', color: 'var(--black)', fontWeight: 700 }}>{value}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="b-stack b-rv" style={{ '--g': '26px' } as React.CSSProperties}>
+              <div className="b-tag">Outcomes</div>
+              <h2 className="b-h2">Skills Your Child Walks Away With</h2>
+              <TickList items={program.outcomes} />
+              <dl className="b-facts">
+                {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>
             </div>
           </div>
         </section>
 
         {/* CTA */}
-        <section style={{ padding: '72px 5%', background: 'var(--blue-xpale)' }}>
-          <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center' }}>
-            <h2 className="h-display reveal" style={{ fontSize: 'clamp(1.6rem,3vw,2.4rem)', color: 'var(--black)', marginBottom: 16 }}>
-              Ready to get started?
-            </h2>
-            <p className="reveal d1" style={{ fontSize: '1rem', color: 'var(--gray)', lineHeight: 1.75, marginBottom: 28 }}>
+        <section className="b-sec b-pale" style={{ paddingBlock: 'clamp(52px,6vw,80px)' }}>
+          <div className="b-wrap b-stack b-rv">
+            <h2 className="b-h2">Ready to get started?</h2>
+            <p className="b-p" style={{ maxWidth: 700 }}>
               Book a free demo session at Branky STEM Labs in Vadodara and let your child experience hands-on robotics and technology learning firsthand.
             </p>
-            <div className="reveal d2" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/contact" className={btnClass}>Book Free Demo →</Link>
-              <Link href="/programs" className="btn btn-outline btn-lg">Explore All Programs</Link>
+            <div className="b-btns">
+              <Link href="/contact" className="b-btn b-btn-blue">Book Free Demo →</Link>
+              <Link href="/programs" className="b-btn b-btn-line">Explore All Programs</Link>
             </div>
           </div>
         </section>
@@ -237,14 +177,6 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
         <FreeDemoStrip />
       </main>
       <Footer />
-
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media(max-width:860px){
-          .prog-hero-grid { grid-template-columns:1fr!important; gap:32px!important; }
-          .prog-hero-grid>div:last-child { order:-1; }
-          .prog-content-grid { grid-template-columns:1fr!important; gap:48px!important; }
-        }
-      ` }} />
-    </>
+    </div>
   )
 }

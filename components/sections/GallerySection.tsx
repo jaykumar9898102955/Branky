@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 
-const bannerSrc = '/assets/BSLAB - Web Banner-01.png'
+const bannerSrc = '/assets/site/student-creations.webp'
 
 export default function GallerySection() {
   return (
@@ -21,7 +21,7 @@ export default function GallerySection() {
         <div className="reveal d1" style={{ borderRadius:18,overflow:'hidden'}}>
           <div className="banner-track" style={{ display:'flex',width:'calc(259% + 50px)' }}>
             <div style={{ position:'relative',width:'calc(50% - 25px)',marginRight:25,height:'clamp(300px,40vw,520px)',flexShrink:0 }}>
-              <Image src={bannerSrc} alt="Branky Student Creations" fill style={{ objectFit:'cover' }} priority />
+              <Image src={bannerSrc} alt="Branky Student Creations" fill style={{ objectFit:'cover' }} />
             </div>
             <div style={{ position:'relative',width:'calc(50% - 25px)',marginRight:25,height:'clamp(300px,40vw,520px)',flexShrink:0 }}>
               <Image src={bannerSrc} alt="" aria-hidden="true" fill style={{ objectFit:'cover' }} />
@@ -36,6 +36,7 @@ export default function GallerySection() {
           to { transform:translateX(-50%); }
         }
         .banner-track{ animation:bannerSlide 16s linear infinite; }
+        .banner-track:hover{ animation-play-state:paused; }
         @media(max-width:860px){
           #gallery{padding:70px 20px!important;}
         }

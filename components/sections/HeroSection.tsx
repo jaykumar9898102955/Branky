@@ -1,30 +1,9 @@
-'use client'
-import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Bot, Cpu } from 'lucide-react'
+import RoverCar from '@/components/ui/RoverCar'
 
 export default function HeroSection() {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target) } }),
-      { threshold: .1 }
-    )
-    document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.tl-box').forEach(el => io.observe(el))
-    ref.current?.querySelectorAll<HTMLElement>('.cnum').forEach(el => {
-      const cio = new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) {
-          const t = parseInt(el.dataset.target!), d = 2000, s = performance.now()
-          const step = (n: number) => { const p = Math.min((n - s) / d, 1); el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * t).toString(); if (p < 1) requestAnimationFrame(step) }
-          requestAnimationFrame(step); cio.unobserve(el)
-        }
-      }, { threshold: .5 })
-      cio.observe(el)
-    })
-  }, [])
-
   return (
     <section id="home" className="hero-section">
 
@@ -36,7 +15,7 @@ export default function HeroSection() {
       <div className="hero-dot hd-2" />
       <div className="hero-dot hd-3" />
 
-      <div ref={ref} className="hero-inner">
+      <div className="hero-inner">
 
         {/* ── LEFT: text ── */}
         <div className="hero-content reveal" id="hero-mobile">
@@ -64,7 +43,7 @@ export default function HeroSection() {
 
           {/* Mobile-only image */}
           <div className="mobile-hero-img">
-            <Image src="/assets/image.png" alt="Branky STEM student" width={1264} height={843}
+            <Image src="/assets/site/hero-student.webp" alt="Branky STEM student" width={1264} height={843}
               style={{ width: '100%', height: 260, objectFit: 'cover', objectPosition: 'top center', display: 'block' }} />
             <div className="mhi-overlay" />
             <div className="mhi-badge">
@@ -90,8 +69,8 @@ export default function HeroSection() {
           <div className="hip-blob" />
 
           <div className="hip-frame">
-            <Image src="/assets/image.png" alt="Branky STEM student" width={1264} height={843}
-              className="hip-photo" priority />
+            <Image src="/assets/site/hero-student.webp" alt="Branky STEM student" width={1264} height={843}
+              className="hip-photo" preload />
 
             {/* Bottom badge */}
             <div className="hip-badge-bottom">
@@ -121,11 +100,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      {/* <div className="hero-scroll">
-        <div className="hs-line" />
-        <span className="hs-label">Scroll</span>
-      </div> */}
+      <RoverCar />
 
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
     </section>

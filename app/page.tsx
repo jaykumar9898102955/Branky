@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import RevealObserver from '@/components/ui/RevealObserver'
 import HeroSection from '@/components/sections/HeroSection'
 import TrustBarSection from '@/components/sections/TrustBarSection'
 import TickerSection from '@/components/sections/TickerSection'
@@ -83,9 +84,10 @@ const breadcrumbSchema = {
 
 export default function HomePage() {
   return (
-    <>
+    <div className="b-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <RevealObserver />
       <Navbar />
       <main>
         <HeroSection />
@@ -98,6 +100,6 @@ export default function HomePage() {
         <FreeDemoStrip />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

@@ -9,6 +9,7 @@ const programOptions = [
   'Core Robotics & Coding (11–14)',
   'Not Sure – Need Guidance',
 ]
+const chevron = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none'%3E%3Cpath d='M2 2l6 6 6-6' stroke='%231D5CE3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`
 const timeSlots = ['Morning', 'Afternoon', 'Evening']
 
 export default function BookingForm() {
@@ -121,7 +122,13 @@ export default function BookingForm() {
 
       <div style={{ display:'flex', flexDirection:'column', gap:24, marginBottom:28 }}>
         {field("Child's Age Group", true, radioGroup('ageGroup', ageGroups))}
-        {field("Select Program Interested In", true, radioGroup('program', programOptions))}
+        {field("Select Program Interested In", true,
+          <select name="program" aria-label="Select Program Interested In" value={form.program} onChange={e=>set('program',e.target.value)}
+            style={{ appearance:'none', paddingRight:48, cursor:'pointer', backgroundImage:chevron, backgroundRepeat:'no-repeat', backgroundPosition:'right 18px center' }}>
+            <option value="" disabled>Choose a program</option>
+            {programOptions.map(o => <option key={o} value={o}>{o}</option>)}
+          </select>
+        )}
       </div>
 
       <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:20, marginBottom:28 }} className="form-grid-2">
