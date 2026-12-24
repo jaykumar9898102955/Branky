@@ -89,7 +89,6 @@ export default function ProgramsSection() {
         @media(max-width:860px){
           #programs{padding:64px 0 64px!important;}
           #programs>div{padding:0 20px;}
-          #programs>div>p,#programs>div>h2,#programs>div>div{padding-left:0;padding-right:0;}
           .programs-layout{
             grid-template-columns:1fr!important;
           }
