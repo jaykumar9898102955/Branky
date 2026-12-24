@@ -100,6 +100,27 @@
 .b-facts { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
 .b-facts div { border-top:3px solid var(--orange); padding-top:10px; } .b-facts dt { font-size:16px; } .b-facts dd { font-weight:800; font-size:19px; line-height:1.3; margin-top:2px; }
 
+/* ── Programs: photo with a cut corner for the age, then title, text and link ── */
+.b-progs { position:relative; background:#fff; padding:96px var(--b-gutter); overflow:clip; border-top:5px solid; border-image:linear-gradient(90deg,var(--blue),var(--orange),var(--blue)) 1; }
+.b-progs-line { height:4px; border-radius:4px; margin:40px 0 36px; background:linear-gradient(90deg,var(--orange) 0 120px,var(--blue) 120px); }
+.b-progs-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; }
+.b-prog { display:flex; flex-direction:column; align-items:flex-start; color:var(--black); text-decoration:none; }
+.b-prog-photo { position:relative; width:100%; border-radius:32px; overflow:hidden; margin-bottom:24px; }
+.b-prog-photo img { display:block; width:100%; height:auto; aspect-ratio:5/4; object-fit:cover; transition:transform .45s var(--b-out); }
+.b-prog:hover img { transform:scale(1.05); }
+.b-prog h3 { font-size:clamp(1.3rem,1.9vw,1.65rem); line-height:1.25; margin-bottom:12px; text-wrap:balance; }
+.b-prog p { font-size:1rem; line-height:1.65; color:var(--gray); margin-bottom:18px; }
+.b-prog-more { margin-top:auto; font-weight:800; font-size:1.05rem; color:var(--blue); padding-bottom:4px; border-bottom:3px solid var(--orange); }
+/* The cut: a white corner with two small round joins, so the photo itself looks cut */
+.b-cut { --r:22px; position:absolute; background:#fff; }
+.b-cut::before,.b-cut::after { content:''; position:absolute; width:var(--r); height:var(--r); background:radial-gradient(circle at var(--at),transparent calc(var(--r) - .5px),#fff var(--r)); }
+.b-prog-age { top:-1px; right:-1px; padding:6px 6px 14px 20px; border-bottom-left-radius:24px; font-weight:800; font-size:1.2rem; line-height:1.4; white-space:nowrap; color:var(--blue); --at:0 100%; }
+.b-prog-age::before { top:0; right:100%; } .b-prog-age::after { top:100%; right:0; }
+.b-prog:nth-child(2) .b-prog-age { right:auto; left:-1px; padding:6px 20px 14px 6px; border-radius:0 0 24px; --at:100% 100%; }
+.b-prog:nth-child(2) .b-prog-age::before { right:auto; left:100%; } .b-prog:nth-child(2) .b-prog-age::after { right:auto; left:0; }
+.b-prog-low { right:-1px; bottom:-1px; width:26%; height:17%; border-top-left-radius:24px; --at:0 0; }
+.b-prog-low::before { bottom:0; right:100%; } .b-prog-low::after { bottom:100%; right:0; }
+
 /* ── Learning journey ── */
 .b-jhead { display:flex; align-items:center; gap:18px; }
 .b-jhead .b-pc { font-family:'Neue Power','Karla',sans-serif; font-weight:800; font-size:44px; line-height:1; color:var(--blue); min-width:128px; }
@@ -115,7 +136,9 @@
 .b-jnum,.b-jrail,.b-jbm-wrap { display:none; }
 
 /* ── Tablet and phone ── */
+@media (max-width:1080px) { .b-progs-row { gap:26px; } .b-prog-age { font-size:1.05rem; } }
 @media (max-width:860px) {
+  .b-progs { padding-block:56px; } .b-progs-line { margin:28px 0; } .b-progs-row { grid-template-columns:minmax(0,1fr); gap:44px; max-width:520px; margin-inline:auto; }
   .b-sec { padding-top:52px; padding-bottom:52px; }
   .b-h1 { font-size:40px; } .b-h2 { font-size:31px; } .b-p { font-size:17px; }
   .b-two { grid-template-columns:minmax(0,1fr); gap:36px; }
